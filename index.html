@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Avolution">
+<meta name="theme-color" content="#101214">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Avolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101214;--surf:#1a1d20;--ink:#f1f2f3;--mut:#9aa0a6;--red:#ef3b2f;--blue:#4b82ef;--yel:#ffc928;--grn:#35c27a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);min-height:100%}
+body{font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:560px;margin:0 auto}
+.logo{font:800 24px/1 "Barlow Condensed",system-ui,sans-serif;display:flex;align-items:center;gap:9px;letter-spacing:.01em}
+.logo i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 6px var(--red),inset 0 0 0 8px var(--bg),inset 0 0 0 22px var(--ink)}
+h1{font:800 40px/1.05 "Barlow Condensed",system-ui,sans-serif;margin:22px 0 4px;letter-spacing:-.01em}
+.mut{color:var(--mut);font-size:15px}
+a.m{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;gap:14px;align-items:center;background:var(--surf);border-radius:20px;padding:18px 16px;margin-top:12px;color:inherit;text-decoration:none;position:relative;overflow:hidden}
+a.m:active{transform:scale(.985)}
+a.m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.disc{width:64px;height:64px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.disc::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--surf)}
+a.m h2{font:700 28px/1.05 "Barlow Condensed",system-ui,sans-serif;margin:0}
+a.m p{margin:3px 0 0;color:var(--mut);font-size:14px}
+a.m b{color:var(--ink);font-weight:600}
+.ch{font-size:22px;color:var(--mut)}
+.foot{margin-top:28px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="logo"><i></i>AVOLUTION</div>
+  <h1 id="hi">Bonjour</h1>
+  <div class="mut" id="date"></div>
+  <a class="m" href="seances/" style="--c:var(--red)"><div class="disc"></div><div><h2>Séances</h2><p id="s-sum">Programmes, saisie en salle, progression</p></div><span class="ch">›</span></a>
+  <a class="m" href="nutrition/" style="--c:var(--yel)"><div class="disc"></div><div><h2>Nutrition</h2><p>Journal des repas, macros et programmes alimentaires</p></div><span class="ch">›</span></a>
+  <a class="m" href="quotidien/" style="--c:var(--grn)"><div class="disc"></div><div><h2>Pas et habitudes</h2><p>Pas du jour, sommeil, eau et habitudes</p></div><span class="ch">›</span></a>
+  <p class="foot">Touche le logo AVOLUTION dans un module pour revenir ici. Tes données restent sur ce téléphone : pense à les exporter de temps en temps.</p>
+</div>
+<script>
+{
+const d=new Date(),h=d.getHours();
+document.getElementById('hi').textContent=h<5||h>=18?'Bonsoir':'Bonjour';
+document.getElementById('date').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+try{
+  const db=JSON.parse(localStorage.getItem('avolution.seances.v1'));
+  if(db){
+    const el=document.getElementById('s-sum'),di=(d.getDay()+6)%7;
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    if(db.active)el.innerHTML='<b>Séance en cours : '+esc(db.active.name)+'</b>';
+    else{const t=(db.templates||[]).filter(x=>(x.days||[]).includes(di)).map(x=>esc(x.name));el.innerHTML=t.length?'Aujourd’hui : <b>'+t.join(' + ')+'</b>':'Aujourd’hui : repos'}
+  }
+}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

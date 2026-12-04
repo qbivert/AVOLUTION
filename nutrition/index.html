@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AVO Nutrition">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<title>AVOLUTION Nutrition</title>
+<style>
+:root{
+  --bg:#0e0f13; --surface:#171920; --surface2:#20232c; --line:#2b2f3a;
+  --text:#f2f3f7; --muted:#9aa0ae; --accent:#c6f432; --accent-ink:#141a00;
+  --prot:#ff7a59; --carb:#4fc3f7; --fat:#ffd25e; --danger:#ff5d73; --ok:#5ee3a1;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 12px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;white-space:nowrap}
+.brand span{color:var(--accent)}
+h1{font-size:26px;margin:4px 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:17px;margin:0;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.btn{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:14px;border-radius:10px}
+.btn.icon{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px}
+.btn:active{transform:scale(.97)}
+.btn.block{width:100%}
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.datebar .label{flex:1;text-align:center;font-weight:700}
+.summary{display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .big{font-size:24px;font-weight:800;line-height:1}
+.macros{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.mlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.meal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.meal-kcal{font-size:13px;color:var(--muted)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:none}
+.item .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .k{font-weight:700;font-size:14px;white-space:nowrap}
+.x{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 6px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(14,15,19,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.tabs .in{display:flex;max-width:560px;width:100%}
+nav.tabs button{flex:1;background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:6px;cursor:pointer}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--muted)}
+input[type=number],input[type=text],input[type=search],select{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px;border:1px solid var(--line)}
+.seg button{flex:1;border:none;background:none;padding:9px 4px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat div{background:var(--surface2);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.days button{flex:none;min-width:52px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 6px;cursor:pointer;font-weight:700}
+.days button small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.days button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.days button.on small{color:var(--accent-ink)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.hyp{border-left:3px solid var(--fat);padding:8px 10px;background:rgba(255,210,94,.07);border-radius:8px;font-size:13px;line-height:1.45;color:#e8dcb8}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--surface);border-radius:22px 22px 0 0;border-top:1px solid var(--line);max-height:88vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.sheet .in{max-width:560px;width:100%;margin:0 auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:0;flex:1}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.list{overflow-y:auto;min-height:0;flex:1;margin-top:8px}
+.food{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.food:active{background:var(--surface2)}
+.food b{font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hidden{display:none!important}
+.shop li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.shop{list-style:none;margin:0;padding:0}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../" style="color:inherit;text-decoration:none" aria-label="Accueil Avolution">AVO<span>LUTION</span></a>
+    <span class="chip" id="goalChip"></span>
+  </header>
+
+  <!-- JOURNAL -->
+  <section id="v-journal">
+    <div class="datebar">
+      <button class="btn icon" id="dPrev" aria-label="Jour précédent">‹</button>
+      <div class="label" id="dLabel"></div>
+      <button class="btn icon" id="dNext" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="card">
+      <div class="summary">
+        <div class="ring" id="ring"></div>
+        <div class="macros" id="macroBars"></div>
+      </div>
+    </div>
+    <div id="meals"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="v-plan" class="hidden">
+    <h1>Programme de la semaine</h1>
+    <div class="card">
+      <div class="row between">
+        <div>
+          <h2 id="planTitle">Aucun programme</h2>
+          <div class="small muted" id="planSub">Génère une semaine de repas calée sur tes objectifs.</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary grow" id="genPlan">Générer la semaine</button>
+        <button class="btn" id="shopBtn">Courses</button>
+      </div>
+    </div>
+    <div id="planBody"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="v-profile" class="hidden">
+    <h1>Profil et objectifs</h1>
+    <div class="card">
+      <div class="field"><label>Objectif</label>
+        <div class="seg" id="goalSeg">
+          <button data-v="bulk">Prise de masse</button>
+          <button data-v="maintain">Maintien</button>
+          <button data-v="cut">Sèche</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Sexe</label>
+          <select id="pSex"><option value="m">Homme</option><option value="f">Femme</option></select></div>
+        <div class="field"><label>Âge</label><input type="number" id="pAge" inputmode="numeric" min="14" max="90"></div>
+        <div class="field"><label>Poids (kg)</label><input type="number" id="pWeight" inputmode="decimal" step="0.1"></div>
+        <div class="field"><label>Taille (cm)</label><input type="number" id="pHeight" inputmode="numeric"></div>
+      </div>
+      <div class="field"><label>Activité (muscu comprise)</label>
+        <select id="pAct">
+          <option value="1.2">Sédentaire, peu de sport</option>
+          <option value="1.375">Légère : 1 à 3 séances / semaine</option>
+          <option value="1.55">Modérée : 3 à 5 séances / semaine</option>
+          <option value="1.725">Élevée : 6 à 7 séances / semaine</option>
+          <option value="1.9">Très élevée : sport + métier physique</option>
+        </select></div>
+      <div class="field"><label>Régime</label>
+        <select id="pDiet">
+          <option value="omni">Omnivore</option>
+          <option value="pesc">Pescétarien</option>
+          <option value="veg">Végétarien</option>
+        </select></div>
+      <div class="field"><label>Ajustement manuel (kcal / jour)</label>
+        <input type="number" id="pAdj" inputmode="numeric" step="50" placeholder="0"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tes cibles quotidiennes</h2>
+      <div class="stat" id="targetsStat"></div>
+      <div class="stat" id="energyStat"></div>
+      <p class="note" style="margin-top:12px" id="calcNote"></p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Hypothèses de cette version ▾</summary>
+        <div class="hyp" style="margin-top:10px">
+          • Métabolisme de base : formule Mifflin-St Jeor, multiplié par le coefficient d'activité.<br>
+          • Prise de masse : +10 % ; sèche : −20 % ; maintien : 0.<br>
+          • Protéines : 1,8 g/kg (masse et maintien), 2,2 g/kg (sèche). Lipides : 25 % des calories, au moins 0,8 g/kg. Glucides : le reste.<br>
+          • Valeurs des aliments : moyennes pour 100 g, proches de la table Ciqual, arrondies. Féculents pesés cuits.<br>
+          • 4 repas par jour (petit-déjeuner 25 %, déjeuner 35 %, collation 12 %, dîner 28 %).<br>
+          • Données enregistrées uniquement sur cet appareil (stockage du navigateur).
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:10px">Données</h2>
+      <div class="row">
+        <button class="btn grow" id="exportBtn">Exporter</button>
+        <label class="btn grow" style="text-align:center">Importer<input type="file" id="importFile" accept="application/json" hidden></label>
+      </div>
+      <button class="btn ghost block" id="resetBtn" style="margin-top:10px;color:var(--danger)">Tout effacer</button>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button data-tab="journal" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Journal</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Programme</button>
+  <button data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Objectifs</button>
+</div></nav>
+
+<!-- Add food sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="in">
+  <div class="grab"></div>
+  <div id="sheetPick">
+    <div class="row between"><h2 id="sheetTitle">Ajouter</h2><button class="btn sm" id="newFoodBtn">+ Aliment perso</button></div>
+    <input type="search" id="search" placeholder="Rechercher un aliment…" style="margin-top:10px" autocomplete="off">
+  </div>
+  <div class="list" id="foodList"></div>
+  <div id="sheetQty" class="hidden">
+    <div class="row between"><h2 id="qtyName"></h2><button class="btn sm ghost" id="qtyBack">Retour</button></div>
+    <div class="small muted" id="qtyPer"></div>
+    <div class="field" style="margin-top:14px"><label>Quantité (g)</label>
+      <input type="number" id="qtyG" inputmode="decimal" min="1"></div>
+    <div class="row" id="qtyPresets" style="flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>
+    <div class="stat" id="qtyPreview" style="grid-template-columns:repeat(4,1fr)"></div>
+    <button class="btn primary block" id="qtyAdd" style="margin-top:14px">Ajouter au repas</button>
+  </div>
+  <div id="sheetNew" class="hidden">
+    <div class="row between"><h2>Nouvel aliment</h2><button class="btn sm ghost" id="newBack">Retour</button></div>
+    <p class="note">Valeurs pour 100 g (voir l'étiquette).</p>
+    <div class="field"><label>Nom</label><input type="text" id="nfName" maxlength="60"></div>
+    <div class="grid2">
+      <div class="field"><label>Calories (kcal)</label><input type="number" id="nfK" inputmode="decimal"></div>
+      <div class="field"><label>Protéines (g)</label><input type="number" id="nfP" inputmode="decimal"></div>
+      <div class="field"><label>Glucides (g)</label><input type="number" id="nfC" inputmode="decimal"></div>
+      <div class="field"><label>Lipides (g)</label><input type="number" id="nfF" inputmode="decimal"></div>
+    </div>
+    <button class="btn primary block" id="nfSave">Enregistrer</button>
+  </div>
+</div></div>
+
+<div class="sheet" id="shopSheet"><div class="in">
+  <div class="grab"></div>
+  <div class="row between"><h2>Liste de courses (7 jours)</h2><button class="btn sm" id="shopCopy">Copier</button></div>
+  <div class="list"><ul class="shop" id="shopList"></ul></div>
+  <button class="btn block" id="shopClose" style="margin-top:10px">Fermer</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+/* ---------- Base d'aliments (pour 100 g, valeurs moyennes arrondies) ----------
+   cat: prot | carb | veg | fat | fruit | dairy | other
+   tags: meat, fish, egg, dairy (pour filtrer selon le régime) */
+const FOODS = [
+  // Protéines
+  {id:"poulet",n:"Blanc de poulet cuit",cat:"prot",k:150,p:31,c:0,f:2.5,t:["meat"],u:150},
+  {id:"dinde",n:"Escalope de dinde cuite",cat:"prot",k:135,p:29,c:0,f:1.8,t:["meat"],u:150},
+  {id:"boeuf5",n:"Steak haché 5 % cuit",cat:"prot",k:170,p:27,c:0,f:6.5,t:["meat"],u:125},
+  {id:"boeuf15",n:"Steak haché 15 % cuit",cat:"prot",k:245,p:25,c:0,f:16,t:["meat"],u:125},
+  {id:"jambon",n:"Jambon blanc découenné",cat:"prot",k:110,p:20,c:1,f:3,t:["meat"],u:40},
+  {id:"saumon",n:"Saumon cuit",cat:"prot",k:205,p:24,c:0,f:12,t:["fish"],u:130},
+  {id:"cabillaud",n:"Cabillaud cuit",cat:"prot",k:95,p:21,c:0,f:1,t:["fish"],u:150},
+  {id:"thon",n:"Thon au naturel (boîte)",cat:"prot",k:115,p:26,c:0,f:1,t:["fish"],u:100},
+  {id:"crevettes",n:"Crevettes cuites",cat:"prot",k:95,p:21,c:0,f:1,t:["fish"],u:120},
+  {id:"oeuf",n:"Œuf entier",cat:"prot",k:140,p:12.5,c:0.5,f:9.5,t:["egg"],u:55},
+  {id:"blancoeuf",n:"Blanc d'œuf",cat:"prot",k:48,p:10.5,c:0.7,f:0.2,t:["egg"],u:100},
+  {id:"tofu",n:"Tofu ferme",cat:"prot",k:130,p:14,c:2,f:7.5,t:[],u:150},
+  {id:"seitan",n:"Seitan",cat:"prot",k:140,p:25,c:6,f:2,t:[],u:120},
+  {id:"whey",n:"Whey protéine (poudre)",cat:"prot",k:380,p:78,c:7,f:5,t:["dairy"],u:30},
+  // Laitiers
+  {id:"fb0",n:"Fromage blanc 0 %",cat:"dairy",k:47,p:7.5,c:4,f:0.2,t:["dairy"],u:200},
+  {id:"skyr",n:"Skyr nature",cat:"dairy",k:62,p:10.5,c:4,f:0.2,t:["dairy"],u:150},
+  {id:"yaourt",n:"Yaourt nature",cat:"dairy",k:60,p:4,c:5,f:2.8,t:["dairy"],u:125},
+  {id:"lait",n:"Lait demi-écrémé",cat:"dairy",k:46,p:3.3,c:4.8,f:1.6,t:["dairy"],u:250},
+  {id:"emmental",n:"Emmental",cat:"dairy",k:375,p:28,c:0,f:29,t:["dairy"],u:30},
+  {id:"mozza",n:"Mozzarella",cat:"dairy",k:240,p:18,c:1,f:18,t:["dairy"],u:60},
+  // Féculents (cuits)
+  {id:"riz",n:"Riz basmati cuit",cat:"carb",k:140,p:3,c:31,f:0.4,t:[],u:200},
+  {id:"pates",n:"Pâtes complètes cuites",cat:"carb",k:150,p:5.5,c:29,f:1,t:[],u:200},
+  {id:"quinoa",n:"Quinoa cuit",cat:"carb",k:125,p:4.5,c:21,f:2,t:[],u:180},
+  {id:"patated",n:"Patate douce cuite",cat:"carb",k:90,p:2,c:20,f:0.2,t:[],u:200},
+  {id:"pdt",n:"Pommes de terre cuites",cat:"carb",k:85,p:2,c:18,f:0.1,t:[],u:250},
+  {id:"lentilles",n:"Lentilles cuites",cat:"carb",k:120,p:9,c:17,f:0.5,t:[],u:200},
+  {id:"pchiches",n:"Pois chiches cuits",cat:"carb",k:140,p:8,c:19,f:2.5,t:[],u:150},
+  {id:"semoule",n:"Semoule complète cuite",cat:"carb",k:115,p:4,c:23,f:0.5,t:[],u:180},
+  {id:"avoine",n:"Flocons d'avoine",cat:"carb",k:370,p:13,c:59,f:7,t:[],u:60},
+  {id:"paincomp",n:"Pain complet",cat:"carb",k:240,p:9,c:43,f:2.5,t:[],u:60},
+  {id:"baguette",n:"Baguette",cat:"carb",k:265,p:9,c:54,f:1.5,t:[],u:60},
+  {id:"galette",n:"Galettes de riz",cat:"carb",k:385,p:8,c:80,f:2.5,t:[],u:20},
+  // Légumes
+  {id:"brocoli",n:"Brocoli cuit",cat:"veg",k:35,p:3,c:4,f:0.4,t:[],u:150},
+  {id:"hvert",n:"Haricots verts cuits",cat:"veg",k:30,p:2,c:4,f:0.2,t:[],u:150},
+  {id:"courgette",n:"Courgette cuite",cat:"veg",k:20,p:1.3,c:2.5,f:0.3,t:[],u:150},
+  {id:"epinards",n:"Épinards cuits",cat:"veg",k:28,p:3,c:1.5,f:0.5,t:[],u:150},
+  {id:"tomate",n:"Tomate",cat:"veg",k:20,p:0.9,c:3,f:0.2,t:[],u:120},
+  {id:"carotte",n:"Carottes cuites",cat:"veg",k:30,p:0.8,c:6,f:0.2,t:[],u:150},
+  {id:"salade",n:"Salade verte",cat:"veg",k:15,p:1.3,c:1.5,f:0.2,t:[],u:80},
+  {id:"poivron",n:"Poivron",cat:"veg",k:28,p:1,c:5,f:0.3,t:[],u:120},
+  {id:"champi",n:"Champignons cuits",cat:"veg",k:28,p:2.5,c:1.5,f:0.5,t:[],u:120},
+  // Fruits
+  {id:"banane",n:"Banane",cat:"fruit",k:90,p:1.1,c:20,f:0.3,t:[],u:120},
+  {id:"pomme",n:"Pomme",cat:"fruit",k:54,p:0.3,c:12,f:0.2,t:[],u:150},
+  {id:"rouges",n:"Fruits rouges",cat:"fruit",k:45,p:1,c:8,f:0.4,t:[],u:100},
+  {id:"orange",n:"Orange",cat:"fruit",k:45,p:0.9,c:9,f:0.2,t:[],u:150},
+  {id:"kiwi",n:"Kiwi",cat:"fruit",k:58,p:1,c:11,f:0.6,t:[],u:80},
+  // Matières grasses
+  {id:"huile",n:"Huile d'olive",cat:"fat",k:900,p:0,c:0,f:100,t:[],u:10},
+  {id:"beurre",n:"Beurre",cat:"fat",k:745,p:0.7,c:0.6,f:82,t:["dairy"],u:10},
+  {id:"avocat",n:"Avocat",cat:"fat",k:205,p:1.8,c:1.5,f:20,t:[],u:80},
+  {id:"amandes",n:"Amandes",cat:"fat",k:620,p:21,c:7,f:53,t:[],u:25},
+  {id:"noix",n:"Noix",cat:"fat",k:700,p:15,c:7,f:65,t:[],u:20},
+  {id:"pbutter",n:"Beurre de cacahuète",cat:"fat",k:620,p:25,c:12,f:50,t:[],u:20},
+  // Divers
+  {id:"miel",n:"Miel",cat:"other",k:325,p:0.4,c:81,f:0,t:[],u:15},
+  {id:"choco",n:"Chocolat noir 70 %",cat:"other",k:570,p:8,c:33,f:42,t:[],u:20},
+];
+
+const MEALS = [
+  {id:"breakfast",n:"Petit-déjeuner",share:.25},
+  {id:"lunch",n:"Déjeuner",share:.35},
+  {id:"snack",n:"Collation",share:.12},
+  {id:"dinner",n:"Dîner",share:.28},
+];
+const GOALS = {bulk:{n:"Prise de masse",adj:.10,pkg:1.8},maintain:{n:"Maintien",adj:0,pkg:1.8},cut:{n:"Sèche",adj:-.20,pkg:2.2}};
+const DAYN = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+
+/* ---------- Stockage ---------- */
+const KEY = "avolution.nutrition.v1";
+const defaults = () => ({profile:{sex:"m",age:28,weight:78,height:178,act:"1.55",goal:"bulk",diet:"omni",adj:0},journal:{},custom:[],plan:null});
+let S;
+try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ S = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r0 = x => Math.round(x);
+const allFoods = () => FOODS.concat(S.custom);
+const food = id => allFoods().find(f => f.id === id);
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); };
+const fromIso = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 1800); };
+
+/* ---------- Calculs ---------- */
+function targets(){
+  const p = S.profile, w = +p.weight || 70, h = +p.height || 175, a = +p.age || 30;
+  const bmr = 10*w + 6.25*h - 5*a + (p.sex === "f" ? -161 : 5);
+  const tdee = bmr * (+p.act || 1.55);
+  const g = GOALS[p.goal] || GOALS.maintain;
+  const kcal = Math.round((tdee * (1 + g.adj) + (+p.adj || 0)) / 10) * 10;
+  const prot = Math.round(w * g.pkg);
+  const fat = Math.round(Math.max(kcal * .25 / 9, w * .8));
+  const carb = Math.max(0, Math.round((kcal - prot*4 - fat*9) / 4));
+  return {bmr:r0(bmr), tdee:r0(tdee), kcal, p:prot, c:carb, f:fat};
+}
+const macroOf = (f, g) => ({k:f.k*g/100, p:f.p*g/100, c:f.c*g/100, f:f.f*g/100});
+const sum = arr => arr.reduce((a,x) => ({k:a.k+x.k, p:a.p+x.p, c:a.c+x.c, f:a.f+x.f}), {k:0,p:0,c:0,f:0});
+
+/* ---------- Navigation ---------- */
+let tab = "journal";
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["journal","plan","profile"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== tab));
+  render(); window.scrollTo(0,0);
+});
+
+/* ---------- Journal ---------- */
+let curDate = iso(new Date());
+function dayEntries(d){ return S.journal[d] || (S.journal[d] = {}); }
+$("#dPrev").onclick = () => { const d = fromIso(curDate); d.setDate(d.getDate()-1); curDate = iso(d); renderJournal(); };
+$("#dNext").onclick = () => { const d = fromIso(curDate); d.setDate(d.getDate()+1); curDate = iso(d); renderJournal(); };
+
+function ringSvg(val, max){
+  const R = 52, C = 2*Math.PI*R, pct = max ? Math.min(val/max, 1) : 0, over = val > max*1.05;
+  return `<svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="${R}" stroke="var(--surface2)" stroke-width="11" fill="none"/>
+  <circle cx="59" cy="59" r="${R}" stroke="${over ? "var(--danger)" : "var(--accent)"}" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .4s"/></svg>
+  <div class="center"><div><div class="big">${r0(Math.max(max-val,0))}</div><div class="small muted">${val > max ? "kcal en trop : "+r0(val-max) : "kcal restantes"}</div></div></div>`;
+}
+function bar(label, val, max, color){
+  const pct = max ? Math.min(val/max*100, 100) : 0;
+  return `<div><div class="mlabel"><span><span class="dot" style="background:${color}"></span> ${label}</span><span><b>${r0(val)}</b><span class="muted"> / ${max} g</span></span></div><div class="bar"><i style="width:${pct}%;background:${color}"></i></div></div>`;
+}
+function renderJournal(){
+  const T = targets(), today = iso(new Date());
+  const d = fromIso(curDate);
+  const diff = Math.round((d - fromIso(today)) / 864e5);
+  $("#dLabel").textContent = diff === 0 ? "Aujourd'hui" : diff === -1 ? "Hier" : diff === 1 ? "Demain" : d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  const E = S.journal[curDate] || {};
+  const all = MEALS.flatMap(m => E[m.id] || []);
+  const tot = sum(all.map(x => ({k:x.k,p:x.p,c:x.c,f:x.f})));
+  $("#ring").innerHTML = ringSvg(tot.k, T.kcal);
+  $("#macroBars").innerHTML = `<div class="small muted">${r0(tot.k)} / ${T.kcal} kcal</div>` + bar("Protéines", tot.p, T.p, "var(--prot)") + bar("Glucides", tot.c, T.c, "var(--carb)") + bar("Lipides", tot.f, T.f, "var(--fat)");
+  const planDay = planForDate(curDate);
+  $("#meals").innerHTML = (planDay && !all.length ? `<div class="card row between"><div class="small">Un menu du programme est prévu ce jour.</div><button class="btn sm primary" data-applyplan="${curDate}">Remplir</button></div>` : "")
+   + MEALS.map(m => {
+    const items = E[m.id] || [];
+    const mt = sum(items);
+    return `<div class="card"><div class="meal-head"><div><h2>${m.n}</h2><div class="meal-kcal">${r0(mt.k)} kcal · P ${r0(mt.p)} · G ${r0(mt.c)} · L ${r0(mt.f)}</div></div>
+      <button class="btn icon primary" data-add="${m.id}" aria-label="Ajouter">+</button></div>
+      ${items.length ? items.map((x,i) => `<div class="item"><div class="grow"><div class="name">${esc(x.n)}</div><div class="meta">${r0(x.g)} g · P ${r0(x.p)} · G ${r0(x.c)} · L ${r0(x.f)}</div></div><div class="k">${r0(x.k)} kcal</div><button class="x" data-del="${m.id}:${i}" aria-label="Supprimer">×</button></div>`).join("") : `<div class="empty">Rien pour l'instant.</div>`}
+    </div>`;
+  }).join("");
+}
+$("#meals").addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), ap = e.target.closest("[data-applyplan]");
+  if (a) openSheet(a.dataset.add);
+  if (d) { const [m,i] = d.dataset.del.split(":"); dayEntries(curDate)[m].splice(+i,1); save(); renderJournal(); }
+  if (ap) applyPlanDay(ap.dataset.applyplan);
+});
+
+/* ---------- Feuille d'ajout ---------- */
+let sheetMeal = null, selFood = null;
+function show(which){ ["#sheetPick","#foodList","#sheetQty","#sheetNew"].forEach(s => $(s).classList.add("hidden")); which.forEach(s => $(s).classList.remove("hidden")); }
+function openSheet(meal){
+  sheetMeal = meal; $("#sheetTitle").textContent = MEALS.find(m => m.id === meal).n;
+  $("#search").value = ""; show(["#sheetPick","#foodList"]); renderFoodList();
+  $("#scrim").classList.add("on"); $("#sheet").classList.add("on");
+}
+function closeSheets(){ $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); $("#shopSheet").classList.remove("on"); }
+$("#scrim").onclick = closeSheets;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function recentIds(){
+  const ids = []; Object.keys(S.journal).sort().reverse().slice(0,14).forEach(d => MEALS.forEach(m => (S.journal[d][m.id]||[]).forEach(x => { if (!ids.includes(x.id)) ids.push(x.id); })));
+  return ids.slice(0,8);
+}
+function renderFoodList(){
+  const q = norm($("#search").value.trim());
+  let list;
+  if (!q) { const rec = recentIds().map(food).filter(Boolean); list = rec.concat(allFoods().filter(f => !rec.includes(f))); }
+  else list = allFoods().filter(f => norm(f.n).includes(q));
+  $("#foodList").innerHTML = list.length ? list.map(f => `<div class="food" data-f="${esc(f.id)}"><div><b>${esc(f.n)}</b><div class="small muted">P ${f.p} · G ${f.c} · L ${f.f} pour 100 g${f.custom ? " · perso" : ""}</div></div><div class="small muted">${r0(f.k)} kcal</div></div>`).join("")
+    : `<div class="empty" style="padding:16px 4px">Aucun résultat. Ajoute-le comme aliment perso.</div>`;
+}
+$("#search").oninput = renderFoodList;
+$("#foodList").onclick = e => { const el = e.target.closest("[data-f]"); if (el) pickFood(food(el.dataset.f)); };
+function pickFood(f){
+  selFood = f; $("#qtyName").textContent = f.n;
+  $("#qtyPer").textContent = `${f.k} kcal · P ${f.p} g · G ${f.c} g · L ${f.f} g pour 100 g`;
+  $("#qtyG").value = f.u || 100;
+  const pres = [...new Set([f.u||100, 50, 100, 150, 200])].sort((a,b)=>a-b);
+  $("#qtyPresets").innerHTML = pres.map(g => `<button class="btn sm" data-g="${g}">${g} g</button>`).join("");
+  show(["#sheetQty"]); updPreview();
+}
+$("#qtyPresets").onclick = e => { const b = e.target.closest("[data-g]"); if (b) { $("#qtyG").value = b.dataset.g; updPreview(); } };
+function updPreview(){
+  const g = +$("#qtyG").value || 0, m = macroOf(selFood, g);
+  $("#qtyPreview").innerHTML = `<div><b>${r0(m.k)}</b><span class="small muted">kcal</span></div><div><b style="color:var(--prot)">${r0(m.p)}</b><span class="small muted">prot.</span></div><div><b style="color:var(--carb)">${r0(m.c)}</b><span class="small muted">gluc.</span></div><div><b style="color:var(--fat)">${r0(m.f)}</b><span class="small muted">lip.</span></div>`;
+}
+$("#qtyG").oninput = updPreview;
+$("#qtyBack").onclick = () => show(["#sheetPick","#foodList"]);
+$("#qtyAdd").onclick = () => {
+  const g = +$("#qtyG").value; if (!(g > 0)) return toast("Indique une quantité");
+  const E = dayEntries(curDate); (E[sheetMeal] = E[sheetMeal] || []).push({id:selFood.id, n:selFood.n, g, ...macroOf(selFood, g)});
+  save(); closeSheets(); renderJournal(); toast("Ajouté");
+};
+$("#newFoodBtn").onclick = () => { ["#nfName","#nfK","#nfP","#nfC","#nfF"].forEach(s => $(s).value = ""); $("#nfName").value = $("#search").value; show(["#sheetNew"]); };
+$("#newBack").onclick = () => show(["#sheetPick","#foodList"]);
+$("#nfSave").onclick = () => {
+  const n = $("#nfName").value.trim(), p = +$("#nfP").value||0, c = +$("#nfC").value||0, f = +$("#nfF").value||0;
+  let k = +$("#nfK").value; if (!n) return toast("Donne un nom");
+  if (!k) k = r0(p*4 + c*4 + f*9);
+  const item = {id:"c"+Date.now(), n, cat:"other", k, p, c, f, t:[], u:100, custom:true};
+  S.custom.push(item); save(); pickFood(item);
+};
+
+/* ---------- Profil ---------- */
+const pf = {pSex:"sex",pAge:"age",pWeight:"weight",pHeight:"height",pAct:"act",pDiet:"diet",pAdj:"adj"};
+Object.entries(pf).forEach(([id,k]) => { $("#"+id).addEventListener("input", e => { S.profile[k] = e.target.value; save(); renderProfileStats(); renderHeader(); }); });
+$("#goalSeg").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; S.profile.goal = b.dataset.v; save(); renderProfile(); renderHeader(); };
+function renderProfile(){
+  Object.entries(pf).forEach(([id,k]) => { if (document.activeElement !== $("#"+id)) $("#"+id).value = S.profile[k] ?? ""; });
+  document.querySelectorAll("#goalSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.profile.goal));
+  renderProfileStats();
+}
+function renderProfileStats(){
+  const T = targets(), g = GOALS[S.profile.goal];
+  $("#targetsStat").innerHTML = `<div style="grid-column:1/-1"><b style="font-size:28px;color:var(--accent)">${T.kcal}</b><span class="small muted">kcal / jour</span></div>
+    <div><b style="color:var(--prot)">${T.p} g</b><span class="small muted">protéines</span></div><div><b style="color:var(--carb)">${T.c} g</b><span class="small muted">glucides</span></div><div><b style="color:var(--fat)">${T.f} g</b><span class="small muted">lipides</span></div>`;
+  $("#energyStat").innerHTML = `<div><b>${T.bmr}</b><span class="small muted">métabolisme de base</span></div><div><b>${T.tdee}</b><span class="small muted">dépense estimée</span></div><div><b>${g.adj>0?"+":""}${Math.round(g.adj*100)} %</b><span class="small muted">${g.n.toLowerCase()}</span></div>`;
+  $("#calcNote").textContent = S.profile.goal === "cut" ? "En sèche, vise une perte de 0,5 à 1 % du poids par semaine. Si tu perds plus vite, ajoute 100 à 200 kcal avec l'ajustement manuel."
+    : S.profile.goal === "bulk" ? "En prise de masse, vise environ +0,25 à 0,5 % du poids par semaine. Si la balance ne bouge pas après 2 semaines, ajoute 150 kcal."
+    : "Au maintien, ton poids doit rester stable à ±1 kg sur 2 semaines. Sinon, ajuste de 100 à 150 kcal.";
+}
+function renderHeader(){ $("#goalChip").textContent = GOALS[S.profile.goal].n + " · " + targets().kcal + " kcal"; }
+
+/* ---------- Programme alimentaire ---------- */
+function rng(seed){ let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
+function allowed(f){
+  const d = S.profile.diet;
+  if (d === "veg") return !f.t.includes("meat") && !f.t.includes("fish");
+  if (d === "pesc") return !f.t.includes("meat");
+  return true;
+}
+const pool = ids => ids.map(food).filter(f => f && allowed(f));
+const POOLS = {
+  bfProt:["oeuf","fb0","skyr","blancoeuf"], bfCarb:["avoine","paincomp"], bfFruit:["banane","rouges","pomme","kiwi"], bfFat:["pbutter","amandes","noix"],
+  mainProt:["poulet","dinde","boeuf5","saumon","cabillaud","thon","crevettes","oeuf","tofu","seitan"],
+  mainCarb:["riz","pates","quinoa","patated","pdt","lentilles","semoule","pchiches"],
+  veg:["brocoli","hvert","courgette","epinards","carotte","poivron","champi","tomate"], mainFat:["huile","avocat"],
+  snProt:["skyr","fb0","whey"], snCarb:["galette","paincomp","banane"], snFat:["amandes","noix","pbutter"],
+};
+// Résout les grammes de 3 aliments (prot/gluc/lip) pour viser une cible, après ajout des aliments fixes.
+function solve3(items, fixed, tgt){
+  const rest = {p:tgt.p - fixed.p, c:tgt.c - fixed.c, f:tgt.f - fixed.f};
+  const A = [[items[0].p,items[1].p,items[2].p],[items[0].c,items[1].c,items[2].c],[items[0].f,items[1].f,items[2].f]].map(r => r.map(v => v/100));
+  const b = [rest.p, rest.c, rest.f];
+  // Gauss avec pivot partiel
+  const M = A.map((r,i) => r.concat(b[i]));
+  for (let i=0;i<3;i++){
+    let mx = i; for (let j=i+1;j<3;j++) if (Math.abs(M[j][i]) > Math.abs(M[mx][i])) mx = j;
+    [M[i],M[mx]] = [M[mx],M[i]];
+    if (Math.abs(M[i][i]) < 1e-9) return null;
+    for (let j=0;j<3;j++) if (j!==i){ const k = M[j][i]/M[i][i]; for (let c=i;c<4;c++) M[j][c] -= k*M[i][c]; }
+  }
+  return M.map((r,i) => r[3]/r[i]);
+}
+const LIM = {prot:[40,300],dairy:[100,450],carb:[20,500],fat:[0,60],fruit:[80,200]};
+function roundG(f, g){
+  const [lo,hi] = LIM[f.cat] || [10,400];
+  g = Math.min(hi, Math.max(lo, g || lo));
+  const step = f.k > 500 ? 5 : 10;
+  return Math.max(lo, Math.round(g/step)*step);
+}
+function buildMeal(r, meal, tgt, avoid){
+  // Essaie plusieurs combinaisons et garde celle qui colle le mieux aux macros après arrondi.
+  const tk = tgt.p*4 + tgt.c*4 + tgt.f*9;
+  let best = null, bestErr = Infinity;
+  for (let i=0;i<24;i++){
+    const m = buildMealOnce(r, meal, tgt, avoid), s = sum(m.items);
+    const err = Math.abs(s.k-tk)/tk*2 + Math.abs(s.p-tgt.p)/tgt.p + Math.abs(s.c-tgt.c)/Math.max(tgt.c,1) + Math.abs(s.f-tgt.f)/tgt.f;
+    if (err < bestErr){ bestErr = err; best = m; }
+  }
+  return best;
+}
+function buildMealOnce(r, meal, tgt, avoid){
+  const pick = (arr, not) => { const c = arr.filter(f => !(not||[]).includes(f.id)); const L = c.length ? c : arr; return L[Math.floor(r()*L.length)]; };
+  let prot, carb, fat, fixed = [];
+  if (meal === "breakfast"){ prot = pick(pool(POOLS.bfProt)); carb = pick(pool(POOLS.bfCarb)); fat = pick(pool(POOLS.bfFat)); fixed.push([pick(pool(POOLS.bfFruit)), 120]); }
+  else if (meal === "snack"){ prot = pick(pool(POOLS.snProt)); carb = pick(pool(POOLS.snCarb), [prot.id]); fat = pick(pool(POOLS.snFat)); }
+  else { prot = pick(pool(POOLS.mainProt), avoid); carb = pick(pool(POOLS.mainCarb)); fat = pick(pool(POOLS.mainFat)); fixed.push([pick(pool(POOLS.veg)), 180]); }
+  const fixedM = sum(fixed.map(([f,g]) => macroOf(f,g)));
+  let gs = solve3([prot,carb,fat], fixedM, tgt);
+  if (!gs || gs.some(v => !isFinite(v))) gs = [prot.u, carb.u, fat.u];
+  const items = [[prot,gs[0]],[carb,gs[1]],[fat,gs[2]]].map(([f,g]) => [f, roundG(f,g)]).concat(fixed);
+  return {items: items.filter(([f,g]) => g > 0).map(([f,g]) => ({id:f.id, n:f.n, g, ...macroOf(f,g)})), prot:prot.id};
+}
+function generatePlan(){
+  const T = targets(), seed = (Date.now() ^ (Math.random()*1e9)) >>> 0, r = rng(seed);
+  const start = fromIso(iso(new Date()));
+  const days = [];
+  let lastProts = [];
+  for (let i=0;i<7;i++){
+    const d = new Date(start); d.setDate(start.getDate()+i);
+    const meals = {}; const used = [...lastProts];
+    MEALS.forEach(m => {
+      const tgt = {p:T.p*m.share, c:T.c*m.share, f:T.f*m.share};
+      const b = buildMeal(r, m.id, tgt, used);
+      meals[m.id] = b.items; if (m.id === "lunch" || m.id === "dinner") used.push(b.prot);
+    });
+    lastProts = used.slice(-2);
+    days.push({date: iso(d), meals});
+  }
+  S.plan = {created: iso(new Date()), goal:S.profile.goal, kcal:T.kcal, days};
+  save();
+}
+function planForDate(d){ return S.plan && S.plan.days.find(x => x.date === d); }
+function applyPlanDay(date){
+  const pd = planForDate(date); if (!pd) return;
+  const E = dayEntries(date), has = MEALS.some(m => (E[m.id]||[]).length);
+  MEALS.forEach(m => { E[m.id] = (E[m.id] || []).concat(pd.meals[m.id].map(x => ({...x}))); });
+  save(); toast(has ? "Menu ajouté au journal (en plus de l'existant)" : "Menu copié dans le journal");
+  curDate = date; if (tab === "journal") renderJournal();
+}
+let planSel = 0;
+function renderPlan(){
+  const T = targets();
+  if (!S.plan){ $("#planTitle").textContent = "Aucun programme"; $("#planSub").textContent = "Génère une semaine de repas calée sur tes objectifs."; $("#planBody").innerHTML = ""; $("#genPlan").textContent = "Générer la semaine"; $("#shopBtn").classList.add("hidden"); return; }
+  $("#shopBtn").classList.remove("hidden");
+  $("#genPlan").textContent = "Régénérer";
+  const first = fromIso(S.plan.days[0].date), last = fromIso(S.plan.days[6].date);
+  $("#planTitle").textContent = `${GOALS[S.plan.goal].n} · ${S.plan.kcal} kcal`;
+  const stale = S.plan.kcal !== T.kcal || S.plan.goal !== S.profile.goal;
+  $("#planSub").innerHTML = `Du ${first.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} au ${last.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}` + (stale ? ` · <span style="color:var(--fat)">objectifs modifiés depuis, régénère</span>` : "");
+  planSel = Math.min(planSel, 6);
+  const pd = S.plan.days[planSel], all = sum(MEALS.flatMap(m => pd.meals[m.id]));
+  const dev = (v,t) => { const p = t ? Math.round((v-t)/t*100) : 0; return `<span class="small" style="color:${Math.abs(p)<=8?"var(--ok)":"var(--fat)"}">${p>0?"+":""}${p} %</span>`; };
+  $("#planBody").innerHTML = `<div class="days">${S.plan.days.map((d,i) => { const dt = fromIso(d.date); return `<button class="${i===planSel?"on":""}" data-day="${i}">${DAYN[dt.getDay()]}<small>${dt.getDate()}</small></button>`; }).join("")}</div>
+    <div class="card"><div class="stat" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+      <div><b>${r0(all.k)}</b><span class="small muted">kcal</span><br>${dev(all.k,T.kcal)}</div>
+      <div><b style="color:var(--prot)">${r0(all.p)}</b><span class="small muted">prot.</span><br>${dev(all.p,T.p)}</div>
+      <div><b style="color:var(--carb)">${r0(all.c)}</b><span class="small muted">gluc.</span><br>${dev(all.c,T.c)}</div>
+      <div><b style="color:var(--fat)">${r0(all.f)}</b><span class="small muted">lip.</span><br>${dev(all.f,T.f)}</div></div>
+      <button class="btn primary block" style="margin-top:12px" data-apply="${pd.date}">Copier ce jour dans le journal</button></div>
+    ${MEALS.map(m => { const it = pd.meals[m.id], s = sum(it); return `<div class="card"><div class="meal-head"><h2>${m.n}</h2><span class="meal-kcal">${r0(s.k)} kcal · P ${r0(s.p)}</span></div>
+      ${it.map(x => `<div class="item"><div class="grow"><div class="name">${esc(x.n)}</div><div class="meta">P ${r0(x.p)} · G ${r0(x.c)} · L ${r0(x.f)}</div></div><div class="k">${r0(x.g)} g</div></div>`).join("")}</div>`; }).join("")}
+    <p class="note">Les grammages sont calculés pour coller à tes macros, puis arrondis. Les féculents sont pesés cuits.</p>`;
+}
+$("#planBody").addEventListener("click", e => {
+  const d = e.target.closest("[data-day]"), a = e.target.closest("[data-apply]");
+  if (d){ planSel = +d.dataset.day; renderPlan(); }
+  if (a){ applyPlanDay(a.dataset.apply); }
+});
+$("#genPlan").onclick = () => { generatePlan(); planSel = 0; renderPlan(); toast("Semaine générée"); };
+$("#shopBtn").onclick = () => {
+  const agg = {};
+  S.plan.days.forEach(d => MEALS.forEach(m => d.meals[m.id].forEach(x => { agg[x.id] = agg[x.id] || {n:x.n, g:0}; agg[x.id].g += x.g; })));
+  const fmt = g => g >= 1000 ? (g/1000).toFixed(1).replace(".",",")+" kg" : r0(g)+" g";
+  const rows = Object.values(agg).sort((a,b) => a.n.localeCompare(b.n,"fr"));
+  $("#shopList").innerHTML = rows.map(x => `<li><span>${esc(x.n)}</span><b>${fmt(x.g)}</b></li>`).join("");
+  $("#shopCopy").onclick = () => { const txt = rows.map(x => `- ${x.n} : ${fmt(x.g)}`).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Liste copiée"), () => toast("Copie impossible ici")); };
+  $("#scrim").classList.add("on"); $("#shopSheet").classList.add("on");
+};
+$("#shopClose").onclick = closeSheets;
+
+/* ---------- Données ---------- */
+$("#exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "avolution-nutrition-" + iso(new Date()) + ".json"; a.click();
+};
+$("#importFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { const d = JSON.parse(t); if (!d.profile || !d.journal) throw 0; S = Object.assign(defaults(), d); save(); render(); renderProfile(); toast("Données importées"); }).catch(() => toast("Fichier invalide"));
+};
+let resetArm = 0;
+$("#resetBtn").onclick = () => {
+  if (Date.now() - resetArm > 3000){ resetArm = Date.now(); $("#resetBtn").textContent = "Appuie encore pour confirmer"; setTimeout(() => $("#resetBtn").textContent = "Tout effacer", 3000); return; }
+  S = defaults(); save(); render(); renderProfile(); toast("Données effacées"); $("#resetBtn").textContent = "Tout effacer";
+};
+
+function render(){ renderHeader(); if (tab === "journal") renderJournal(); if (tab === "plan") renderPlan(); if (tab === "profile") renderProfile(); }
+render();
+})();
+</script>
+</body>
+</html>
