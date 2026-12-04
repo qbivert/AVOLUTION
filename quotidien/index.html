@@ -148,7 +148,7 @@ function defaultState(){
   };
 }
 let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || defaultState(); } catch(e){ S = defaultState(); }
+try { S = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){ S = defaultState(); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Sauvegarde impossible'); } }
 
 /* ============ Dates ============ */

@@ -186,10 +186,11 @@ function seed(){
     mk('Jambes',[2,5],[['Squat',4,6,80,150],['Presse à cuisses',3,12,120,90],['Leg curl',3,12,35,60],['Mollets debout',4,15,40,45]])
   ],sessions:[],active:null};
 }
+function applyProfileDays(d){try{const p=JSON.parse(localStorage.getItem('avolution.profile.v1'));if(p&&Array.isArray(p.days)&&p.days.length&&d.templates.length){d.templates.forEach(t=>t.days=[]);[...p.days].sort().forEach((x,i)=>d.templates[i%d.templates.length].days.push(x))}}catch(e){}return d}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.version&&Array.isArray(d.sessions))return d}catch(e){}return null}
 let saveOk=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));saveOk=true}catch(e){if(saveOk)toast('Attention : stockage local indisponible, exporte tes données.');saveOk=false}}
-let db=load()||seed();
+let db=load()||applyProfileDays(seed());
 const ui={tab:'seance',sheets:[],pex:null,metric:'e1rm'};
 const exById=id=>db.exercises.find(e=>e.id===id)||{name:'Exercice supprimé',muscle:'Autre'};
 const tplById=id=>db.templates.find(t=>t.id===id);
@@ -520,7 +521,7 @@ const A={
   export:()=>{const json=JSON.stringify({...db,active:null},null,1);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='avolution-seances-'+new Date().toLocaleDateString('fr-CA')+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}top().json=json;renderSheet()},
   copy:()=>{const v=$('#expo').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copié'),()=>{$('#expo').select();toast('Sélectionné, copie-le manuellement')})},
   demo:()=>openSheet({type:'confirm',title:'Charger un exemple ?',text:'Ajoute environ 8 semaines de séances fictives (marquées comme exemple) pour voir l’historique et les courbes. Tu pourras les effacer avec « Tout effacer ».',ok:'Charger',run:()=>{const n=demo();ui.sheets=[];renderSheet();render();toast(n+' séances d’exemple ajoutées')}}),
-  reset:()=>openSheet({type:'confirm',title:'Tout effacer ?',text:'Programmes, exercices perso et historique seront supprimés de cet appareil. Exporte avant si besoin.',ok:'Tout effacer',danger:true,run:()=>{db=seed();save();ui.sheets=[];renderSheet();render();toast('Données réinitialisées')}})
+  reset:()=>openSheet({type:'confirm',title:'Tout effacer ?',text:'Programmes, exercices perso et historique seront supprimés de cet appareil. Exporte avant si besoin.',ok:'Tout effacer',danger:true,run:()=>{db=applyProfileDays(seed());save();ui.sheets=[];renderSheet();render();toast('Données réinitialisées')}})
 };
 document.addEventListener('click',e=>{
   const tab=e.target.closest('.tabs button');if(tab){ui.tab=tab.dataset.tab;render();scrollTo(0,0);return}
